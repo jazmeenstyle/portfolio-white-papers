@@ -18,11 +18,10 @@ const SITE = {
   // Your intro paragraphs. One pair of quotes per paragraph,
   // separated by a comma. Use \u2019 or a plain ' for apostrophes.
   intro: [
-    "I design the knowledge infrastructure through which a fashion house remembers, understands and uses what it knows, connecting Design, Product Development, Supply Chain and Sustainability so that every decision draws on the same trusted information. That includes the standards and regulations many in the industry overlook, from textile testing certifications to GS1 product identifiers and the EU Digital Product Passport.",
-    "But architecture is only as good as the designer\u2019s grasp of the business it serves. The white papers below are my proof of that grasp: independent, consulting-style analyses of how fashion houses design, source, produce and sell, written with the fluency of a subject matter expert."
+    "These white papers and presentations examine the commercial and operational realities of the luxury fashion industry. Through independent, consulting-style research, I investigate industry practices, examine emerging challenges and technologies, interpret technical standards and regulations, and explore their implications for fashion businesses. The goal is to demonstrate not simply an appreciation of fashion, but a working understanding of the decisions, processes, and industry knowledge that shape how fashion products are made and brought to market."
   ],
 
-  email: "",      // e.g. "jazmin@example.com"
+  email: "",     // leave empty: Contact in the top bar already emails you
   linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
   resume: ""      // e.g. "papers/jazmin-jackson-resume.pdf"
 };

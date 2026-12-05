@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazmin Jackson | Knowledge Architecture for Luxury Fashion</title>
+<meta name="description" content="White papers and presentations by Jazmin Jackson on information architecture, knowledge management and data strategy for luxury fashion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffd9f9; --mint:#d9ffdf; --mauve:#b297ae; --plum:#665663; --ink:#000000;
+    --paper:#fffafe; --text:#1f1a1e; --muted:#5a4d58;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{border-bottom:1px solid rgba(102,86,99,.25);background:var(--paper);position:sticky;top:0;z-index:10}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+  .brand i{width:10px;height:10px;background:var(--plum);transform:rotate(45deg);display:inline-block}
+  .topbar nav{display:flex;gap:28px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  .topbar nav a{text-decoration:none;color:var(--muted)}
+  .topbar nav a:hover{color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--paper) 0%,#fff0fc 100%);border-bottom:1px solid rgba(102,86,99,.2)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);font-weight:500;margin:0 0 18px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,7vw,88px);line-height:.98;margin:0 0 22px;color:var(--ink);letter-spacing:-.01em}
+  .role{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--plum);margin:0 0 22px}
+  .lede{max-width:34em;color:var(--text);margin:0 0 16px;text-align:justify}
+  #intro{margin-bottom:30px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s}
+  .btn.solid{background:var(--ink);color:#fff}
+  .btn.solid:hover{background:var(--plum);border-color:var(--plum)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .contact{margin-top:26px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+  .contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mauve)}
+  .contact a:hover{border-color:var(--ink)}
+
+  .map{position:relative}
+  .map svg{width:100%;height:auto;display:block}
+  .map figcaption{text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:18px;margin-top:6px}
+
+  /* ---------- papers band ---------- */
+  .papers{background:var(--plum);color:#fff;padding:80px 0 90px}
+  .papers-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:38px}
+  .papers .kicker{color:var(--pink)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.4vw,54px);line-height:1.05;margin:0 0 12px}
+  .papers-head p{margin:0;max-width:40em;color:#f3e9f1}
+  .arrows{display:flex;gap:12px;flex-shrink:0}
+  .arrow{width:52px;height:52px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+  .arrow:hover:not(:disabled){background:#fff;color:var(--plum)}
+  .arrow:disabled{opacity:.3;cursor:default}
+  .arrow:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+  .track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .card{flex:0 0 360px;scroll-snap-align:start;background:#fff;color:var(--text);display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .card-body{padding:44px 38px 42px;display:flex;flex-direction:column;flex:1}
+  .type{display:inline-block;align-self:flex-start;background:#adccc2;color:#222826;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:5px 10px;margin-bottom:22px}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.15;margin:0 0 12px;color:var(--ink)}
+  .meta{font-size:14px;color:var(--muted);letter-spacing:.04em;margin:0 0 20px}
+  .summary{font-size:16px;margin:0 0 24px;flex:1;text-align:justify;hyphens:auto}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+  .tags li{background:var(--mint);color:#1d3b22;font-size:12.5px;padding:3px 10px;border-radius:20px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .actions .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding:11px 14px;font-size:13px}
+  .count{margin-top:22px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+
+  /* ---------- footer ---------- */
+  footer{padding:36px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:56px;gap:36px}
+    .topbar nav{display:none}
+    .papers-head{flex-direction:column;align-items:flex-start}
+    .card{flex-basis:82vw}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Jazmin Jackson</a>
+    <nav>
+      <a href="#papers">White Papers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">MS in Information &middot; Drexel University</p>
+        <h1>Jazmin<br>Jackson</h1>
+        <p class="role" id="tagline"></p>
+        <div id="intro"></div>
+        
+        <div class="contact" id="contact"></div>
+      </div>
+
+      <figure class="map" aria-label="Diagram: my subject expertise spans Design, Product Development, Supply Chain, Sustainability, and Standards and Regulation">
+        <svg viewBox="0 0 480 450" role="img">
+          <g stroke="#b297ae" stroke-width="1.2" fill="none">
+            <circle cx="240" cy="215" r="150" stroke-dasharray="2 6"/>
+            <line x1="240" y1="215" x2="240.0" y2="65.0"/>
+            <line x1="240" y1="215" x2="382.7" y2="168.6"/>
+            <line x1="240" y1="215" x2="328.2" y2="336.4"/>
+            <line x1="240" y1="215" x2="151.8" y2="336.4"/>
+            <line x1="240" y1="215" x2="97.3" y2="168.6"/>
+            <line x1="240.0" y1="65.0" x2="382.7" y2="168.6" stroke-dasharray="3 5"/>
+            <line x1="382.7" y1="168.6" x2="328.2" y2="336.4" stroke-dasharray="3 5"/>
+            <line x1="328.2" y1="336.4" x2="151.8" y2="336.4" stroke-dasharray="3 5"/>
+            <line x1="151.8" y1="336.4" x2="97.3" y2="168.6" stroke-dasharray="3 5"/>
+            <line x1="97.3" y1="168.6" x2="240.0" y2="65.0" stroke-dasharray="3 5"/>
+          </g>
+          <circle cx="240" cy="215" r="62" fill="#665663"/>
+          <text x="240" y="211" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="19" font-style="italic" fill="#ffffff">Subject</text>
+          <text x="240" y="235" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="19" font-style="italic" fill="#ffffff">Expertise</text>
+          <g font-family="Jost, Arial, sans-serif" font-size="12.5" letter-spacing="2" fill="#000" text-anchor="middle">
+            <circle cx="240.0" cy="65.0" r="30" fill="#ffd9f9" stroke="#665663"/>
+            <text x="240.0" y="23.0">DESIGN</text>
+            <circle cx="382.7" cy="168.6" r="30" fill="#d9ffdf" stroke="#665663"/>
+            <text x="382.7" y="218.6">PRODUCT</text>
+            <text x="382.7" y="234.6">DEVELOPMENT</text>
+            <circle cx="328.2" cy="336.4" r="30" fill="#ffd9f9" stroke="#665663"/>
+            <text x="328.2" y="386.4">SUPPLY CHAIN</text>
+            <circle cx="151.8" cy="336.4" r="30" fill="#d9ffdf" stroke="#665663"/>
+            <text x="151.8" y="386.4">SUSTAINABILITY</text>
+            <circle cx="97.3" cy="168.6" r="30" fill="#adccc2" stroke="#665663"/>
+            <text x="97.3" y="218.6">STANDARDS &amp;</text>
+            <text x="97.3" y="234.6">REGULATION</text>
+          </g>
+          <g font-family="Cormorant Garamond, Georgia, serif" font-size="24" fill="#665663" text-anchor="middle">
+            <text x="240.0" y="73.0">I</text><text x="382.7" y="176.6">II</text><text x="328.2" y="344.4">III</text><text x="151.8" y="344.4">IV</text><text x="97.3" y="176.6">V</text>
+          </g>
+        </svg>
+        <figcaption>My five domains of fashion expertise, connected by one knowledge architecture.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="papers" id="papers">
+    <div class="wrap">
+      <div class="papers-head">
+        <div>
+          <p class="kicker">Thought Leadership</p>
+          <h2>White Papers &amp; Presentations</h2>
+          <p>Consulting-style briefs on how fashion companies can turn product, supply chain and customer data into knowledge they can act on.</p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Previous papers">&larr;</button>
+          <button class="arrow" id="next" aria-label="Next papers">&rarr;</button>
+        </div>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="White papers"></div>
+      <p class="count" id="count"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Jazmin Jackson</span>
+    <span>Independent analyses based on public sources. Not commissioned by the companies discussed.</span>
+  </div>
+</footer>
+
+<script src="papers.js"></script>
+<script>
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const track = document.getElementById('track');
+
+  track.innerHTML = PAPERS.map(p => `
+    <article class="card">
+      <div class="card-body">
+        <span class="type">${esc(p.type)}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="meta">${esc(p.org)} &middot; ${esc(p.date)}</p>
+        <p class="summary">${esc(p.summary)}</p>
+        <ul class="tags">${(p.tags || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="actions">
+          <a class="btn solid" href="${esc(p.pdf)}" target="_blank" rel="noopener">Read the paper &rarr;</a>
+          ${p.deck ? `<a class="btn ghost" href="${esc(p.deck)}" target="_blank" rel="noopener">View the slides &rarr;</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+
+  const n = PAPERS.length;
+  document.getElementById('count').textContent = n + (n === 1 ? ' paper' : ' papers') + ' · Use the arrows to browse';
+
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const step = () => { const c = track.querySelector('.card'); return c ? c.offsetWidth + 26 : 300; };
+  prev.onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
+  next.onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
+  update();
+
+  document.getElementById('tagline').textContent = SITE.tagline;
+  document.getElementById('intro').innerHTML = SITE.intro.map(t => `<p class="lede">${esc(t)}</p>`).join('');
+
+  const links = [];
+  if (SITE.email) links.push(`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
+  if (SITE.linkedin) links.push(`<a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  if (SITE.resume) links.push(`<a href="${esc(SITE.resume)}" target="_blank" rel="noopener">Résumé</a>`);
+  document.getElementById('contact').innerHTML = links.join('');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

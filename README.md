@@ -1,4 +1,4 @@
-# Jazmin Jackson | White Papers & Presentations
+# White Papers & Presentations
 
 Portfolio of consulting-style white papers and presentations on the fashion industry.
 
